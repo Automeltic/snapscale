@@ -1,0 +1,115 @@
+{
+  "name": "snapscale",
+  "version": "1.0.0",
+  "description": "Lightweight Node.js CLI for live Docker telemetry, predictive scaling, and automated resource throttling",
+  "author": "SnapScale Team",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "snapscale": "./bin/run.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc && vite build",
+    "start": "node dist/index.js",
+    "dev": "tsc && concurrently \"tsc --watch\" \"vite build --watch\"",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json}\"",
+    "prepack": "rm -rf dist && npm run build",
+    "postpack": "cp -r dist package.json README.md LICENSE bin/",
+    "oclif:manifest": "oclif manifest",
+    "oclif:readme": "oclif readme"
+  },
+  "dependencies": {
+    "@oclif/core": "^3.26.0",
+    "@oclif/plugin-help": "^6.0.0",
+    "@oclif/plugin-plugins": "^4.0.0",
+    "chart.js": "^4.4.0",
+    "cli-table": "^0.3.11",
+    "clui": "^0.3.6",
+    "commander": "^11.1.0",
+    "cors": "^2.8.5",
+    "dockerode": "^4.0.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.18.2",
+    "express-websocket": "^1.0.0",
+    "inquirer": "^9.2.0",
+    "pidusage": "^3.0.2",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0",
+    "simple-linear-regression": "^1.0.2",
+    "socket.io": "^4.7.0",
+    "socket.io-client": "^4.7.0",
+    "sqlite": "^4.2.0",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.0",
+    "ws": "^8.16.0",
+    "yaml": "^2.3.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/dockerode": "^3.3.23",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@types/sqlite3": "^3.1.11",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "oclif": {
+    "bin": "snapscale",
+    "dirname": "snapscale",
+    "commands": "./dist/commands",
+    "plugins": [
+      "@oclif/plugin-help",
+      "@oclif/plugin-plugins"
+    ],
+    "topics": {
+      "monitor": {
+        "description": "Monitor container metrics in real-time"
+      },
+      "scale": {
+        "description": "Scale containers up or down"
+      },
+      "rule": {
+        "description": "Manage scaling rules"
+      },
+      "plugin": {
+        "description": "Manage plugins"
+      },
+      "dashboard": {
+        "description": "Start the web dashboard"
+      }
+    }
+  },
+  "keywords": [
+    "docker",
+    "scaling",
+    "telemetry",
+    "microservices",
+    "devops",
+    "cli",
+    "monitoring"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snapscale/snapscale"
+  }
+}
